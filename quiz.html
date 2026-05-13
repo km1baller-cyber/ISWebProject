@@ -1,0 +1,275 @@
+<html>
+<head>
+    <title>Which Connect 3 Member Are You?</title>
+    <link rel="stylesheet" href="./css/styles.css" />
+    <style>
+        .quiz-box {
+            margin-top: 20px;
+        }
+
+        .question {
+            font-family: 'Bebas Neue', sans-serif;
+            font-size: 1.4rem;
+            letter-spacing: 3px;
+            color: #ffd700;
+            margin-bottom: 14px;
+        }
+
+        .answers {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            margin-bottom: 24px;
+        }
+
+        .answer-btn {
+            background-color: rgba(255, 69, 0, 0.08);
+            border: 1px solid rgba(255, 69, 0, 0.3);
+            border-radius: 6px;
+            padding: 12px 18px;
+            color: #f5f0e8;
+            font-family: 'Nunito', sans-serif;
+            font-size: 0.95rem;
+            cursor: pointer;
+            text-align: left;
+            transition: background 0.2s, border 0.2s;
+        }
+
+        .answer-btn:hover {
+            background-color: rgba(255, 69, 0, 0.2);
+            border-color: #ff4500;
+        }
+
+        .answer-btn.selected {
+            background-color: rgba(255, 140, 0, 0.25);
+            border-color: #ff8c00;
+            color: #ffd700;
+        }
+
+        .next-btn {
+            background: linear-gradient(135deg, #ff4500, #ff8c00);
+            border: none;
+            border-radius: 6px;
+            padding: 12px 30px;
+            color: white;
+            font-family: 'Bebas Neue', sans-serif;
+            font-size: 1.1rem;
+            letter-spacing: 3px;
+            cursor: pointer;
+            display: none;
+            transition: opacity 0.2s;
+        }
+
+        .next-btn:hover { opacity: 0.85; }
+
+        .result-box {
+            display: none;
+            background: rgba(255, 69, 0, 0.08);
+            border: 1px solid rgba(255, 69, 0, 0.3);
+            border-left: 4px solid #ff4500;
+            border-radius: 6px;
+            padding: 28px;
+            text-align: center;
+        }
+
+        .result-box h2 {
+            font-family: 'Bebas Neue', sans-serif;
+            font-size: 2.5rem;
+            letter-spacing: 5px;
+            color: #ffd700;
+            margin-bottom: 10px;
+        }
+
+        .result-box p {
+            font-size: 1rem;
+            color: #cccccc;
+            line-height: 1.8;
+        }
+
+        .retry-btn {
+            margin-top: 20px;
+            background: transparent;
+            border: 1px solid #ff4500;
+            border-radius: 6px;
+            padding: 10px 24px;
+            color: #ff4500;
+            font-family: 'Bebas Neue', sans-serif;
+            font-size: 1rem;
+            letter-spacing: 3px;
+            cursor: pointer;
+            transition: background 0.2s;
+        }
+
+        .retry-btn:hover {
+            background: rgba(255, 69, 0, 0.15);
+        }
+
+        .back-link {
+            display: inline-block;
+            margin-bottom: 20px;
+            font-size: 0.9rem;
+        }
+
+        .progress {
+            font-size: 0.8rem;
+            color: #888;
+            margin-bottom: 6px;
+            letter-spacing: 1px;
+        }
+    </style>
+</head>
+<body>
+    <div class="document">
+
+        <a class="back-link" href="./index.html">← Back to Shane Gray</a>
+
+        <h1>Which Connect 3 Member Are You?</h1>
+        <p>Answer 5 questions to find out if you're Shane, Nate, or Jason!</p>
+
+        <div class="quiz-box">
+            <div id="quiz">
+                <div class="progress" id="progress">Question 1 of 5</div>
+                <div class="question" id="question"></div>
+                <div class="answers" id="answers"></div>
+                <button class="next-btn" id="nextBtn" onclick="nextQuestion()">Next →</button>
+            </div>
+            <div class="result-box" id="result">
+    <p>You are...</p>
+    <h2 id="result-name"></h2>
+    <img id="result-img" height="250" style="display:none; border-radius:8px; margin: 16px auto; box-shadow: 0 4px 20px rgba(255,69,0,0.3); display:none; width: fit-content;">
+    <p id="result-desc"></p>
+    <button class="retry-btn" onclick="restartQuiz()">Try Again</button>
+</div>
+        </div>
+
+    </div>
+
+    <script>
+        const questions = [
+            {
+                question: "Your friends would describe you as...",
+                answers: [
+                    { text: "Passionate and intense", scores: [3, 0, 0] },
+                    { text: "Calm and level-headed", scores: [0, 3, 0] },
+                    { text: "Funny and carefree", scores: [0, 0, 3] }
+                ]
+            },
+            {
+                question: "What would you do on a free day at Camp Rock?",
+                answers: [
+                    { text: "Write a song for someone special", scores: [3, 1, 0] },
+                    { text: "Help a friend with their music", scores: [0, 3, 1] },
+                    { text: "Build something fun in the craft room", scores: [0, 0, 3] }
+                ]
+            },
+            {
+                question: "What is most important to you?",
+                answers: [
+                    { text: "Being the best performer on stage", scores: [3, 0, 0] },
+                    { text: "Keeping everyone together as a team", scores: [0, 3, 0] },
+                    { text: "Having fun no matter what", scores: [0, 0, 3] }
+                ]
+            },
+            {
+                question: "Pick a lyric vibe:",
+                answers: [
+                    { text: "Emotional and heartfelt", scores: [3, 1, 0] },
+                    { text: "Deep and meaningful", scores: [1, 3, 0] },
+                    { text: "Lighthearted and fun", scores: [0, 0, 3] }
+                ]
+            },
+            {
+                question: "When something goes wrong you...",
+                answers: [
+                    { text: "Get frustrated but eventually learn from it", scores: [3, 0, 0] },
+                    { text: "Stay cool and figure out a solution", scores: [0, 3, 0] },
+                    { text: "Laugh it off and move on", scores: [0, 0, 3] }
+                ]
+            }
+        ];
+
+       const results = [
+    {
+        name: "Shane Gray 🎤",
+        desc: "You are passionate, driven, and wear your heart on your sleeve. Like Shane, you can be intense — but deep down you care deeply about the people and things you love. Music is your soul.",
+        image: "./Images/shane-result.jpg"
+    },
+    {
+        name: "Nate 🎸",
+        desc: "You are the rock that holds everything together. Thoughtful, loyal, and dependable — like Nate, people turn to you when things get tough. You lead with your head and your heart.",
+        image: "./Images/nate-result.jpg"
+    },
+    {
+        name: "Jason 🥁",
+        desc: "You are the life of the party! Like Jason, you bring joy and laughter everywhere you go. You don't take life too seriously and that's your superpower. Also you'd probably love birdhouses.",
+        image: "./Images/jason-result.jpg"
+    }
+];
+
+
+        let current = 0;
+        let scores = [0, 0, 0];
+        let selected = null;
+
+        function loadQuestion() {
+            const q = questions[current];
+            document.getElementById('progress').textContent = `Question ${current + 1} of ${questions.length}`;
+            document.getElementById('question').textContent = q.question;
+            const answersDiv = document.getElementById('answers');
+            answersDiv.innerHTML = '';
+            selected = null;
+            document.getElementById('nextBtn').style.display = 'none';
+
+            q.answers.forEach((a, i) => {
+                const btn = document.createElement('button');
+                btn.className = 'answer-btn';
+                btn.textContent = a.text;
+                btn.onclick = () => selectAnswer(i);
+                answersDiv.appendChild(btn);
+            });
+        }
+
+        function selectAnswer(index) {
+            selected = index;
+            document.querySelectorAll('.answer-btn').forEach((btn, i) => {
+                btn.classList.toggle('selected', i === index);
+            });
+            document.getElementById('nextBtn').style.display = 'inline-block';
+        }
+
+        function nextQuestion() {
+            if (selected === null) return;
+            const s = questions[current].answers[selected].scores;
+            scores = scores.map((v, i) => v + s[i]);
+            current++;
+            if (current < questions.length) {
+                loadQuestion();
+            } else {
+                showResult();
+            }
+        }
+
+        function showResult() {
+            document.getElementById('quiz').style.display = 'none';
+            const resultBox = document.getElementById('result');
+            resultBox.style.display = 'block';
+            const winner = scores.indexOf(Math.max(...scores));
+            document.getElementById('result-name').textContent = results[winner].name;
+document.getElementById('result-desc').textContent = results[winner].desc;
+document.getElementById('result-img').src = results[winner].image;
+document.getElementById('result-img').style.display = 'block';
+        }
+
+        function restartQuiz() {
+            current = 0;
+            scores = [0, 0, 0];
+            selected = null;
+            document.getElementById('quiz').style.display = 'block';
+            document.getElementById('result').style.display = 'none';
+            loadQuestion();
+        }
+
+        loadQuestion();
+    </script>
+</body>
+</html>

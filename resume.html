@@ -1,0 +1,314 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kailyn Manahan — Photographer & Designer</title>
+    
+    <style>
+        :root {
+            --bg-color: #f8fafc;
+            --text-main: #334155;
+            --text-light: #64748b;
+            --accent: #c9a84c; /* Signature gold accent */
+            --white: #ffffff;
+            --nav-bg: #1a1a1a;
+        }
+
+        body {
+            font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            line-height: 1.6;
+            margin: 0;
+            padding: 0;
+        }
+
+        /* --- NAVIGATION BAR --- */
+        .navbar {
+            background-color: var(--nav-bg);
+            padding: 1rem;
+            text-align: center;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            width: 100%;
+            border-bottom: 2px solid #333;
+        }
+
+        .navbar ul {
+            list-style-type: none;
+            margin: 0;
+            padding: 0;
+        }
+
+        .navbar li {
+            display: inline;
+            margin: 0 20px;
+        }
+
+        .navbar a {
+            color: white;
+            text-decoration: none;
+            font-weight: bold;
+            font-size: 0.9rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            transition: 0.3s;
+        }
+
+        .navbar a:hover {
+            color: var(--accent);
+        }
+
+        /* --- RESUME LAYOUT --- */
+        .resume-container {
+            max-width: 850px;
+            margin: 40px auto;
+            background: var(--white);
+            padding: 60px;
+            border-radius: 12px;
+            box-shadow: 0 4px 25px rgba(0, 0, 0, 0.04);
+        }
+
+        /* Flex Header to align Name (left) and Photo (right) */
+        header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 2px solid #f1f5f9;
+            padding-bottom: 30px;
+            margin-bottom: 40px;
+        }
+
+        .header-text h1 {
+            margin: 0;
+            font-size: 2.8rem;
+            letter-spacing: -1px;
+            color: #0f172a;
+        }
+
+        .header-text h1 em {
+            font-style: italic;
+            color: var(--accent);
+            font-weight: 300;
+        }
+
+        /* --- PHOTO ZOOM & CENTER STYLING --- */
+        .photo-container {
+            width: 130px;
+            height: 130px;
+            border-radius: 50%; /* Keeps the container a circle */
+            overflow: hidden;    /* Crops the zoomed image so it stays inside the circle */
+            border: 3px solid var(--accent);
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .profile-photo {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            /* Zoom and Position Adjustments */
+            transform: scale(1.4);        /* Adjust this (1.2, 1.3, etc.) to zoom more or less */
+            object-position: center 25%;  /* Adjust the 25% to move your face up or down */
+        }
+
+        .contact-info {
+            color: var(--text-light);
+            margin-top: 12px;
+            font-size: 0.95rem;
+            display: flex;
+            gap: 20px;
+            flex-wrap: wrap;
+        }
+
+        /* --- SECTIONS --- */
+        section { margin-bottom: 40px; }
+
+        h2 {
+            font-size: 0.85rem;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            color: var(--accent);
+            margin-bottom: 20px;
+            border-bottom: 1px solid #f1f5f9;
+            padding-bottom: 8px;
+        }
+
+        .entry { margin-bottom: 25px; }
+
+        .entry-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: baseline;
+        }
+
+        .entry-title {
+            font-weight: 700;
+            font-size: 1.15rem;
+            color: #1e293b;
+        }
+
+        .entry-org {
+            color: var(--text-light);
+            font-weight: 500;
+            font-size: 1rem;
+        }
+
+        .entry-date {
+            font-size: 0.9rem;
+            color: var(--text-light);
+            font-variant-numeric: tabular-nums;
+        }
+
+        .resume-container ul {
+            margin: 10px 0 0 20px;
+            padding: 0;
+            color: var(--text-main);
+        }
+
+        .resume-container li { margin-bottom: 6px; }
+
+        /* --- SKILLS --- */
+        .skills-grid {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        .skill-tag {
+            background: #fefce8;
+            color: #854d0e;
+            padding: 6px 14px;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            border: 1px solid #fef08a;
+        }
+
+        footer {
+            text-align: center;
+            padding: 40px;
+            color: var(--text-light);
+            font-size: 0.85rem;
+        }
+
+        /* Mobile Responsiveness */
+        @media (max-width: 600px) {
+            header {
+                flex-direction: column-reverse;
+                text-align: center;
+                gap: 20px;
+            }
+            .resume-container { padding: 30px; margin: 10px; }
+            .entry-header { flex-direction: column; }
+            .contact-info { justify-content: center; }
+        }
+    </style>
+</head>
+<body>
+
+    <nav class="navbar">
+        <ul>
+            <li><a href="index.html">Scratch</a></li>
+            <li><a href="resume.html">Resume</a></li>
+            <li><a href="NeonPongGame.html">Pong Game</a></li>
+        </ul>
+    </nav>
+
+    <div class="resume-container">
+        <header>
+            <div class="header-text">
+                <h1><em>Kailyn Manahan</em></h1>
+                <div class="contact-info">
+                    <span>📍 Provo, UT</span>
+                    <span>📧 kmanahan@byu.edu</span>
+                    <span>🔗 Photography & Design</span>
+                </div>
+            </div>
+            <!-- Wrapped in a container to ensure the zoom is cropped into a circle -->
+            <div class="photo-container">
+                <img src="./Images/IMG_2761.JPG" alt="Kailyn Manahan" class="profile-photo">
+            </div>
+        </header>
+
+        <section>
+            <h2>Creative Vision</h2>
+            <p>BFA student at Brigham Young University specializing in Photo and Lens-Based Design with a minor in Business. My work spans freelance photography, traditional bookbinding, and digital design—combining technical precision with a passion for craftsmanship.</p>
+        </section>
+
+        <section>
+            <h2>Education</h2>
+            <div class="entry">
+                <div class="entry-header">
+                    <span class="entry-title">Brigham Young University</span>
+                    <span class="entry-date">Expected Dec 2029</span>
+                </div>
+                <div class="entry-org">BFA in Photo & Lens-Based Design · Minor in Business and Art History</div>
+            </div>
+        </section>
+
+        <section>
+            <h2>Selected Experience</h2>
+            
+            <div class="entry">
+                <div class="entry-header">
+                    <span class="entry-title">Freelance Photographer</span>
+                    <span class="entry-date">2021 — Present</span>
+                </div>
+                <div class="entry-org">Independent</div>
+                <ul>
+                    <li>Manage full editing pipelines in Adobe Lightroom and Photoshop for weddings, family sessions, and events.</li>
+                    <li>Deliver high-quality visual assets with a focus on composition and lighting.</li>
+                </ul>
+            </div>
+
+            <div class="entry">
+                <div class="entry-header">
+                    <span class="entry-title">Bookbinding Student</span>
+                    <span class="entry-date">2024</span>
+                </div>
+                <div class="entry-org">Brigham Young University</div>
+                <ul>
+                    <li>Constructed hand-sewn text blocks and custom clamshell boxes.</li>
+                    <li>Developed mastery of precision tools, adhesives, and paper engineering.</li>
+                </ul>
+            </div>
+
+            <div class="entry">
+                <div class="entry-header">
+                    <span class="entry-title">Student Custodial Staff</span>
+                    <span class="entry-date">2022 — 2023</span>
+                </div>
+                <div class="entry-org">BYU Marriott Center</div>
+                <ul>
+                    <li>Maintained facility standards for large-scale university events.</li>
+                    <li>Collaborated with teams to ensure efficient protocol execution in high-traffic environments.</li>
+                </ul>
+            </div>
+        </section>
+
+        <section>
+            <h2>Expertise</h2>
+            <div class="skills-grid">
+                <span class="skill-tag">Adobe Lightroom</span>
+                <span class="skill-tag">Photoshop</span>
+                <span class="skill-tag">InDesign</span>
+                <span class="skill-tag">Illustrator</span>
+                <span class="skill-tag">Traditional Bookbinding</span>
+                <span class="skill-tag">Visual Composition</span>
+                <span class="skill-tag">Business Operations</span>
+                <span class="skill-tag">Precision Craftsmanship</span>
+            </div>
+        </section>
+    </div>
+
+    <footer>
+        © 2026 Kailyn Manahan · Built with focus and creativity.
+    </footer>
+
+</body>
+</html>

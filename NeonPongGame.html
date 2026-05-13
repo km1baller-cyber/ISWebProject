@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kinetic Zen Pong</title>
+    <style>
+        /* ── CONSISTENT NAV STYLES (FROM RESUME) ── */
+        :root {
+            --nav-bg: #1a1a1a;
+            --accent: #c9a84c; /* Resume Gold */
+        }
+
+        body, html {
+            margin: 0; padding: 0;
+            width: 100%; height: 100%;
+            overflow: hidden;
+            background: #0a0a0a;
+            font-family: 'Segoe UI', sans-serif;
+            color: white;
+        }
+
+        .navbar {
+            background-color: var(--nav-bg);
+            padding: 1rem;
+            text-align: center;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            border-bottom: 1px solid rgba(201, 168, 76, 0.2);
+        }
+
+        .navbar ul {
+            list-style-type: none;
+            margin: 0;
+            padding: 0;
+        }
+
+        .navbar li {
+            display: inline;
+            margin: 0 20px;
+        }
+
+        .navbar a {
+            color: white;
+            text-decoration: none;
+            font-weight: bold;
+            font-size: 0.9rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            transition: 0.3s;
+        }
+
+        .navbar a:hover {
+            color: var(--accent);
+        }
+
+        /* ── GAME LAYOUT ── */
+        #game-container {
+            position: relative;
+            width: 100vw;
+            height: calc(100vh - 60px); /* Adjusts for navbar height */
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        canvas {
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            box-shadow: 0 0 50px rgba(0, 0, 0, 0.5);
+            background: #000;
+            cursor: none;
+        }
+
+        .hud {
+            position: absolute;
+            top: 20px;
+            width: 100%;
+            display: flex;
+            justify-content: space-around;
+            font-size: 2rem;
+            font-weight: bold;
+            pointer-events: none;
+            text-shadow: 0 0 10px rgba(255,255,255,0.5);
+        }
+
+        .controls {
+            position: absolute;
+            bottom: 20px;
+            left: 20px;
+            background: rgba(255, 255, 255, 0.1);
+            padding: 15px;
+            border-radius: 10px;
+            backdrop-filter: blur(5px);
+            border: 1px solid rgba(201, 168, 76, 0.3);
+        }
+
+        button {
+            background: var(--nav-bg);
+            color: white;
+            border: 1px solid var(--accent);
+            padding: 8px 12px;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: 0.3s;
+            text-transform: uppercase;
+            font-size: 0.7rem;
+            letter-spacing: 1px;
+        }
+
+        button:hover { background: var(--accent); color: black; }
+        .active { background: var(--accent); color: black; }
+    </style>
+</head>
+<body>
+    
+    <nav class="navbar">
+        <ul>
+            <li><a href="index.html">Scratch</a></li>
+            <li><a href="resume.html">Resume</a></li>
+            <li><a href="NeonPongGame.html">Pong Game</a></li>
+        </ul>
+    </nav>
+
+    <div id="game-container">
+        <div class="hud">
+            <div id="p1-score">0</div>
+            <div id="p2-score">0</div>
+        </div>
+
+        <div class="controls">
+            <button id="chaos-btn" onclick="toggleChaos()">Chaos Mode: OFF</button>
+            <p style="font-size: 0.7rem; margin-top: 5px; color: #888;">Move mouse to control left paddle.</p>
+        </div>
+
+        <canvas id="pongCanvas"></canvas>
+    </div>
+
+    <script>
+        // ... (The rest of your existing Pong script remains exactly the same) ...
+        const canvas = document.getElementById('pongCanvas');
+        const ctx = canvas.getContext('2d');
+
+        let canvasW = 800;
+        let canvasH = 500;
+        canvas.width = canvasW;
+        canvas.height = canvasH;
+
+        let p1Score = 0;
+        let p2Score = 0;
+        let chaosMode = false;
+        let particles = [];
+
+        const ball = {
+            x: canvasW / 2,
+            y: canvasH / 2,
+            radius: 8,
+            dx: 5,
+            dy: 5,
+            speed: 7,
+            color: "#00d4ff"
+        };
+
+        const paddleH = 80;
+        const paddleW = 10;
+
+        const p1 = { x: 10, y: canvasH / 2 - paddleH / 2, w: paddleW, h: paddleH, color: "#ae00ff" };
+        const p2 = { x: canvasW - 20, y: canvasH / 2 - paddleH / 2, w: paddleW, h: paddleH, color: "#ff0077" };
+
+        window.addEventListener('mousemove', (e) => {
+            let rect = canvas.getBoundingClientRect();
+            p1.y = e.clientY - rect.top - p1.h / 2;
+        });
+
+        function toggleChaos() {
+            chaosMode = !chaosMode;
+            const btn = document.getElementById('chaos-btn');
+            btn.innerText = `Chaos Mode: ${chaosMode ? 'ON' : 'OFF'}`;
+            btn.classList.toggle('active');
+        }
+
+        class Particle {
+            constructor(x, y, color) {
+                this.x = x;
+                this.y = y;
+                this.size = Math.random() * 3 + 1;
+                this.speedX = (Math.random() - 0.5) * 4;
+                this.speedY = (Math.random() - 0.5) * 4;
+                this.color = color;
+                this.alpha = 1;
+            }
+            update() {
+                this.x += this.speedX;
+                this.y += this.speedY;
+                this.alpha -= 0.02;
+            }
+            draw() {
+                ctx.save();
+                ctx.globalAlpha = this.alpha;
+                ctx.fillStyle = this.color;
+                ctx.beginPath();
+                ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2);
+                ctx.fill();
+                ctx.restore();
+            }
+        }
+
+        function spawnParticles(x, y, color) {
+            for (let i = 0; i < 10; i++) {
+                particles.push(new Particle(x, y, color));
+            }
+        }
+
+        function resetBall() {
+            ball.x = canvasW / 2;
+            ball.y = canvasH / 2;
+            ball.dx = -ball.dx;
+            ball.speed = 7;
+        }
+
+        function update() {
+            let p2Center = p2.y + p2.h / 2;
+            if (p2Center < ball.y - 35) p2.y += chaosMode ? 10 : 6;
+            else if (p2Center > ball.y + 35) p2.y -= chaosMode ? 10 : 6;
+
+            ball.x += ball.dx;
+            ball.y += ball.dy;
+
+            if (chaosMode) ball.dy += 0.1;
+
+            if (ball.y + ball.radius > canvasH || ball.y - ball.radius < 0) {
+                ball.dy *= -1;
+                spawnParticles(ball.x, ball.y, "#fff");
+            }
+
+            if (ball.x < 0) {
+                p2Score++;
+                document.getElementById('p2-score').innerText = p2Score;
+                resetBall();
+            } else if (ball.x > canvasW) {
+                p1Score++;
+                document.getElementById('p1-score').innerText = p1Score;
+                resetBall();
+            }
+
+            let player = (ball.x < canvasW / 2) ? p1 : p2;
+            if (ball.x + ball.radius > player.x && ball.x - ball.radius < player.x + player.w &&
+                ball.y + ball.radius > player.y && ball.y - ball.radius < player.y + player.h) {
+                
+                let collidePoint = (ball.y - (player.y + player.h / 2)) / (player.h / 2);
+                let angleRad = (Math.PI / 4) * collidePoint;
+                let direction = (ball.x < canvasW / 2) ? 1 : -1;
+
+                ball.dx = direction * ball.speed * Math.cos(angleRad);
+                ball.dy = ball.speed * Math.sin(angleRad);
+                ball.speed += 0.5;
+
+                spawnParticles(ball.x, ball.y, player.color);
+            }
+
+            particles = particles.filter(p => p.alpha > 0);
+            particles.forEach(p => p.update());
+        }
+
+        function draw() {
+            ctx.fillStyle = "rgba(0, 0, 0, 0.2)";
+            ctx.fillRect(0, 0, canvasW, canvasH);
+
+            ctx.setLineDash([10, 10]);
+            ctx.strokeStyle = "rgba(255,255,255,0.1)";
+            ctx.beginPath();
+            ctx.moveTo(canvasW / 2, 0);
+            ctx.lineTo(canvasW / 2, canvasH);
+            ctx.stroke();
+            ctx.setLineDash([]);
+
+            ctx.fillStyle = p1.color;
+            ctx.fillRect(p1.x, p1.y, p1.w, p1.h);
+            ctx.fillStyle = p2.color;
+            ctx.fillRect(p2.x, p2.y, p2.w, p2.h);
+
+            ctx.fillStyle = ball.color;
+            ctx.shadowBlur = 15;
+            ctx.shadowColor = ball.color;
+            ctx.beginPath();
+            ctx.arc(ball.x, ball.y, ball.radius, 0, Math.PI * 2);
+            ctx.fill();
+            ctx.shadowBlur = 0;
+
+            particles.forEach(p => p.draw());
+        }
+
+        function loop() {
+            update();
+            draw();
+            requestAnimationFrame(loop);
+        }
+
+        loop();
+    </script>
+</body>
+</html>

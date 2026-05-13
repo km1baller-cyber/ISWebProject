@@ -1,0 +1,280 @@
+
+        @import url('https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Nunito:wght@300;400;600&display=swap');
+
+        body {
+            font-family: 'Nunito', sans-serif;
+            background-image: url('../Images/OrangeLighting1.jpg');
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+            min-height: 100vh;
+            margin: 0;
+            padding: 40px 20px;
+            color: #f5f0e8;
+        }
+
+        .document {
+            background-color: rgba(10, 10, 10, 0.92);
+            max-width: 700px;
+            margin: 0 auto;
+            padding: 40px;
+            border-radius: 8px;
+            border: 1px solid #333;
+            box-shadow: 0 8px 40px rgba(0, 0, 0, 0.6);
+        }
+
+        h1 {
+            font-family: 'Bebas Neue', sans-serif;
+            font-size: 3rem;
+            letter-spacing: 6px;
+            background: linear-gradient(135deg, #ffffff, #ffd700, #ff4500);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            border-bottom: 2px solid #ff4500;
+            padding-bottom: 8px;
+            margin-bottom: 16px;
+        }
+
+        img {
+            border-radius: 6px;
+            margin: 8px 5px;
+            box-shadow: 0 4px 20px rgba(255, 69, 0, 0.3);
+        }
+
+        a {
+            color: #ff8c00;
+            font-weight: bold;
+            text-decoration: none;
+        }
+
+        a:hover { color: #ffd700; }
+
+        p {
+            line-height: 1.8;
+            color: #cccccc;
+        }
+
+        ol {
+            line-height: 2.2;
+            color: #cccccc;
+        }
+
+        ol li::marker {
+            color: #ff4500;
+            font-weight: bold;
+        }
+.band-cards {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    margin-top: 16px;
+}
+
+.band-card {
+    background-color: rgba(255, 69, 0, 0.08);
+    border: 1px solid rgba(255, 69, 0, 0.3);
+    border-left: 4px solid #ff4500;
+    border-radius: 6px;
+    padding: 20px;
+}
+
+.band-card h2 {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 1.6rem;
+    letter-spacing: 4px;
+    color: #ffd700;
+    margin-bottom: 4px;
+}
+
+.band-card p {
+    margin-bottom: 6px;
+}
+.about-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+    margin-top: 16px;
+}
+
+.about-card {
+    background-color: rgba(255, 215, 0, 0.05);
+    border: 1px solid rgba(255, 215, 0, 0.2);
+    border-radius: 6px;
+    padding: 20px;
+}
+
+.about-card h2 {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 1.2rem;
+    letter-spacing: 3px;
+    color: #ff8c00;
+    margin-bottom: 10px;
+}
+
+/* Makes it single column on small screens */
+@media (max-width: 500px) {
+    .about-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+<style>
+        /* NEW NAV STYLES TO MATCH RESUME */
+        :root {
+            --nav-bg: #1a1a1a;
+            --accent: #c9a84c; /* Gold accent from resume */
+        }
+
+        body {
+            margin: 0; /* Ensures nav stretches to edges */
+            font-family: 'Segoe UI', Tahoma, sans-serif;
+        }
+
+        .navbar {
+            background-color: var(--nav-bg);
+            padding: 1rem;
+            text-align: center;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            width: 100%;
+        }
+
+        .navbar ul {
+            list-style-type: none;
+            margin: 0;
+            padding: 0;
+        }
+
+        .navbar li {
+            display: inline;
+            margin: 0 20px;
+        }
+
+        .navbar a {
+            color: white;
+            text-decoration: none;
+            font-weight: bold;
+            font-size: 0.9rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            transition: 0.3s;
+        }
+
+        .navbar a:hover {
+            color: var(--accent);
+        }
+
+        /* Basic styling for your document content */
+        .document {
+            padding: 40px;
+            max-width: 900px;
+            margin: 0 auto;
+        }
+        
+        /* Optional: Making Shane's name match your resume's Gold/Bold/Italic style */
+        .shane-name {
+            color: var(--accent);
+            font-weight: 700;
+            font-style: italic;
+            font-size: 2.8rem;
+        }
+    </style>
+</head>
+
+:root {
+    --nav-bg: #1a1a1a; /* Dark black/grey */
+    --accent: #c9a84c; /* Gold accent */
+}
+
+/* This creates the black bar across the top */
+.navbar {
+    background-color: var(--nav-bg);
+    padding: 1rem 0;
+    text-align: center;
+    position: sticky; /* Keeps it at the top when scrolling */
+    top: 0;
+    left: 0;
+    z-index: 1000;
+    width: 100%;
+    border-bottom: 2px solid #333; /* Adds subtle definition */
+}
+
+.navbar ul {
+    list-style-type: none;
+    margin: 0;
+    padding: 0;
+}
+
+.navbar li {
+    display: inline;
+    margin: 0 20px;
+}
+
+.navbar a {
+    color: white;
+    text-decoration: none;
+    font-weight: bold;
+    font-size: 0.9rem;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    transition: 0.3s;
+}
+
+.navbar a:hover {
+    color: var(--accent);
+}
+
+/* Ensure the body margin doesn't create a gap above the bar */
+body {
+    margin: 0;
+    padding-top: 0; /* Let the navbar sit at the absolute top */
+}
+/* Update these specific sections in your styles.css */
+
+:root {
+    --nav-bg: #000000; /* Pure black for the bar */
+    --accent: #c9a84c; 
+}
+
+body {
+    margin: 0; /* REMOVES WHITE SPACE AT TOP/SIDES */
+    padding: 0;
+    background-image: url('../Images/OrangeLighting1.jpg');
+    background-size: cover;
+    background-position: center;
+    background-attachment: fixed;
+}
+
+.navbar {
+    background-color: var(--nav-bg) !important; /* Force the black color */
+    width: 100%;
+    margin: 0;
+    padding: 20px 0; /* This creates the thickness of the bar */
+    position: fixed; /* Use fixed to ensure it stays at the top of the viewport */
+    top: 0;
+    left: 0;
+    z-index: 1000;
+    display: block; /* Ensures it takes up space */
+    border-bottom: 2px solid #ff4500; /* Your orange/red theme color */
+}
+
+/* Adjust the document container so it doesn't hide behind the new fixed bar */
+.document {
+    margin-top: 100px; /* Pushes content down so it doesn't go under the nav */
+    background-color: rgba(10, 10, 10, 0.92);
+    max-width: 700px;
+    margin-left: auto;
+    margin-right: auto;
+    padding: 40px;
+    border-radius: 8px;
+}
+    
+    <div class="document">
+        <!-- Added the class here to match your resume style -->
+        <h1 class="shane-name">Shane Gray</h1>
+
+        <img src="./Images/ShaneGray.jpg" alt="Shane Gray Microphone" height="200">
+        <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRk6U_AVPyhi_sQ0Qed7Q3MNCShNBiX_VmNMw&s" alt="Shane Gray" height="200">
+        <br><br>
